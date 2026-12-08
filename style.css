@@ -1,0 +1,334 @@
+@import url('https://fonts.free/static/fontfiles/hi-melody/hi-melody.css'); /*käytetään ulkoista fonttia, source https://fonts.free/fonts/hi-melody/ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0; /*poistetaan ulkomarginaali, jotta taustaväri täyttää koko näytön*/
+    padding: 24px; /*asetetaan sisämarginaaliksi 24 px suunnitelmamme mukaisesti*/
+    background-color: #F3E9D7;
+    color: #3B2A22;
+    font-family: 'Hi Melody', cursive; /*fonttisivusto suosittelee handwriting-arvoa, mutta käytän CSS:n standardia cursive-arvoa*/
+
+    height: 100vh; /*asetetaan sivun korkeudeksi 100 % selainikkunan korkeudesta, jotta pelisivu täyttää koko käytettävissä olevan tilan eikä sivua tarvitse vierittää. Koska kyseessä on interaktiivinen peli, haluamme, että sivun elementit mukautuvat selainikkunan kokoon. Näin sivun kokoa ja elementtien sijoittelua voidaan hallita CSS:n avulla ilman ylimääräistä JavaScript-koodia.*/
+
+    display: flex;
+    flex-direction: column; /*asetetaan header ja main allekkain*/
+}
+
+h2 {
+    margin: 0;
+    margin-bottom: 18px; /*otsikon alapuolelle jätetään 18 px tilaa*/
+    font-size: 26px;
+    font-weight: normal; /*poistetaan otsikon lihavointi*/
+}
+
+header {
+    height: 48px;
+    background-color: #D6BFA6;
+    border: 1px solid #3B2A22; /*reunaviiva*/
+
+    border-radius: 8px; /*kulmien pyöristys*/
+    padding: 8px 14px; /*sisämarginaalit*/
+    margin-bottom: 24px; 
+
+    flex-shrink: 0; /*estetään headerin korkeuden pienentyminen selainikkunan koon muuttuessa*/
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /*asetetaan samalle riville keskitetään ne pystysuunnassa ja sijoitetaan eri reunoille*/
+}
+
+
+
+
+.logo {
+    display: flex; 
+    align-items: center;
+    /*asetetaan pelin nimi ja hiirikuvake samalle riville ja keskitetään ne pystysuunnassa*/
+    gap: 10px; /*väli nimen ja hiirikuvakkeen välillä*/
+    font-size: 26px;
+}
+
+.mouse-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #3B2A22;
+    mask: url("images/pest_control.svg") center / contain no-repeat;  /*käytetään maskia,voidaan muuttaa kuvakkeen väriä. srce: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask */
+}
+
+.home-button {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    background-color: #3B2A22;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-icon {
+    width: 24px;
+    height: 24px;
+    background-color: #F3E9D7;
+    mask: url("images/family_home.svg") center / contain ;  /*sovitetaan kuva annettuihin mittoihin säilyttäen sen mittasuhteet*/ 
+}
+
+.home-button:hover {/* käytetään hover-pseudoluokkaa, jotta painikkeen väri muuttuu, kun kursori on sen päällä*/
+    background-color: #B08968;
+}
+
+
+
+
+
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /*asetetaan kaksi saraketta, joista ensimmäinen on kaksi kertaa leveämpi kuin toinen https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design*/
+    gap: 24px;
+
+    grid-template-rows: minmax(0, 1fr) auto; /*ensimmäinen rivi mukautuu käytettävissä olevaan tilaan ja toisen rivin korkeus määräytyy sen sisällön mukaan*/
+    flex: 1; /*main täyttää kaiken headerin jälkeen jäljelle jäävän tilan*/
+    min-height: 0; /*mahdollistetaan pelialueen pienentyminen selainikkunan koon mukaan, jotta koko sivua ei tarvitse vierittää*/
+}
+
+.room {
+    position: relative; /*kuvakerrokset sijoitetaan huoneen päälle*/
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.room img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /*kuva täyttää koko sille varatun alueen*/
+    display: block;
+}
+
+.room-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+
+.story, .inventory, .hints {
+    background-color: #D6BFA6;
+    border: 1px solid #3B2A22;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.story h2 {
+    text-align: center; /*otsikko keskitetään*/
+    margin-bottom: 35px;
+}
+
+.story-text {
+    font-size: 20px;
+    line-height: 1.5; /*riviväli on 1,5 kertaa fonttikoko*/
+    white-space: pre-line; /*säilytetään tekstin rivinvaihdot*/
+}
+
+
+
+/**/
+.story {
+    display: flex;
+    flex-direction: column;
+}
+
+#next-button {
+    margin-top: auto; /*painike sijoitetaan laatikon alaosaan*/
+    width: 100%;
+    padding: 8px;
+    background-color: #B08968;
+    color: #3B2A22;
+    border: 1px solid #3B2A22;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#next-button:hover {
+    background-color: #F3E9D7;
+}
+
+
+
+
+
+.story-text p {
+    margin-bottom: 24px;
+}
+
+.items {
+    display: flex; /*asetetaan esineet samalle riville*/
+    justify-content: space-between; /*esineet sijoitetaan tasaisesti riville*/
+    gap: 15px; /*väli esineiden välillä*/
+    padding: 0 12px; /*lisätään sisämarginaali vasemmalle ja oikealle, jotta esineet eivät kosketa laatikon reunoja*/
+}
+
+.slot {
+    width: 100px;
+    height: 100px;
+    background-color: #B08968;
+    border-radius: 8px;
+}
+
+.hints a {
+    color: #3B2A22;
+    text-decoration: none; /*poistetaan linkin alleviivaus*/
+}
+
+.hints a:hover {
+    color: #B08968;
+}
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #B08968;
+    border: 1px solid #3B2A22;
+    border-radius: 8px;
+    min-height: 32px;
+    padding: 4px 12px;
+    margin-bottom: 24px;
+    font-size: 18px;
+}
+
+.hint input {
+    width: 18px;
+    height: 18px;
+    accent-color: #3B2A22;
+}
+
+
+/* työskentelemme tallennussivun painikkeiden maskien parissa */
+
+/* Reunaviivan väri ja varjo muuttuvat pehmeästi 0,2 sekunnissa.
+   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition */
+.click-area {
+    position: absolute;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+ /*Etsitään kassakaapin paikka ja koko kokeilemalla ja rukoillaan,että alue osuu kohdalleen kaikilla näytöillä ja kaikissa selaimissa. */
+.safe {
+    left: 57.5%;
+    top: 31.5%;
+    width: 9.5%;
+    height: 16.5%;
+}
+
+.room-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+
+.click-area {
+    position: absolute;
+    z-index: 2;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    /*reunaviivan väri ja varjo muuttuvat 0,2 sekunnissa*/
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+
+
+
+/*laatikon ja kassakaapin reunat näkyvät, kun hiiri on niiden päällä*/
+.drawer:hover,
+.safe:hover {
+    border-color: #f6ead4b0;
+    box-shadow: 0 0 14px #f6ead448;
+}
+
+#paper-layer,
+#buttons-layer {
+    /*kirkkaus muuttuu pehmeästi*/
+    transition: filter 0.2s;
+}
+
+/*paperi muuttuu vähän vaaleammaksi*/
+.room:has(#paper:hover) #paper-layer {
+    filter: brightness(1.15);
+}
+
+/*napit muuttuvat vähän vaaleammiksi*/
+.room:has(#buttons:hover) #buttons-layer {
+    filter: brightness(1.15);
+}
+/*ylimmän laatikon klikkausalue*/
+.drawer {
+    left: 37%;
+    top: 49%;
+    width: 15%;
+    height: 6.3%;
+}
+
+/*paperin klikkausalue*/
+.paper {
+    left: 0%;
+    top: 65%;
+    width: 20.5%;
+    height: 14%;
+}
+
+/*nappien klikkausalue*/
+.buttons {
+    left: 41.5%;
+    top: 37.5%;
+    width: 9%;
+    height: 9%;
+}
+
+
+/*mdn:n mukaan display: block voi näyttää elementin, vaikka sillä on hidden-attribuutti.
+siksi piilotetaan kerätyt kuvat ja niiden klikkausalueet erikseen.
+source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden*/
+.room img[hidden],
+.room button[hidden] {
+    display: none;
+}
+
+
+
+
+/*paperiliittimen klikkausalue*/
+.click-area.paperclip {
+    position: absolute;
+    left: 9%;
+    top: 66%;
+    width: 8%;
+    height: 8.5%;
+    z-index: 3;
+}
+
+
+
+
+
+
+.slot img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    display: block;
+}

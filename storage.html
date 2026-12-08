@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noki ja Nappi</title>
+    <script src="workshop.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="storage.js" defer></script>
+
+
+</head>
+
+<body>
+
+    
+    <header>
+        <div class="logo">
+            <span>Noki ja Nappi</span>
+            <div class="mouse-icon"></div>
+        </div>
+
+        <button class="home-button" aria-label="Etusivu">
+            <span class="home-icon"></span>
+        </button>
+    </header>
+<main>
+
+    
+        <div class="room">
+            <img src="images/warehouse-no-paperclip.png" alt="wearehouse">
+              
+            <img class="room-layer" id="paperclip-layer"
+                src="images/paperclip.png" alt="">
+
+             <img class="room-layer" id="paper-layer"
+              src="images/paper-overlay-matched.png" alt="">
+            <img class="room-layer" id="drawer-layer"
+                src="images/drawer-overlay.png" alt="">
+            <img class="room-layer" id="safe-layer"
+                src="images/safe-overlay.png" alt="">
+
+            <img class="room-layer" id="buttons-layer"
+               src="images/buttons-smaller-layer.png" alt="">
+
+
+                <button class="click-area paperclip" id="paperclip"
+                aria-label="Ota"></button>
+
+
+                <button class="click-area safe" id="safe"
+                aria-label="">
+                </button>
+                
+
+                <button class="click-area drawer" id="drawer"
+               aria-label="Avaa"></button>
+
+                  <button class="click-area paper" id="paper"
+                aria-label="Siirrä"></button>
+
+                <button class="click-area buttons" id="buttons"
+               aria-label="Ota"></button>
+                
+        </div>
+
+
+
+
+
+
+
+<div class="story">
+    
+
+    <div class="story-text">
+        
+    </div>
+
+    <button id="next-button">Palaa työpajaan</button>
+</button>
+</div>
+
+
+
+        <div class="inventory">
+            <h2>Reppu</h2>
+
+            <div class="items">
+                <div class="slot" id="slot1"></div>
+                <div class="slot" id="slot2"></div>
+                <div class="slot" id="slot3"></div>
+                <div class="slot" id="slot4"></div>
+                <div class="slot" id="slot5"></div>
+                <div class="slot" id="slot6"></div>
+            </div>
+        </div>
+
+     
+        <div class="hints">
+            <h2>Vinkit</a></h2>
+
+            <div class="hint">
+                <input type="checkbox" id="buttons-check" disabled>
+                <span id="buttons-count">5 nappia (0/5)</span>
+            </div>
+
+            <div class="hint">
+                <input type="checkbox" id="paperclip-check" disabled>
+                <span id="paperclip-count">1 paperiliitin (0/1)</span>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
