@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noki ja Nappi</title>
+    <script src="api.js" defer></script>
+    <script src="storage.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="storage-page">
+    <header>
+        <div class="logo"><span>Noki ja Nappi</span><div class="mouse-icon"></div></div>
+        <button class="home-button" aria-label="Etusivu"><span class="home-icon"></span></button>
+    </header>
+    <main>
+        <div class="room" id="warehouse-room">
+            <div id="warehouse-scene">
+                <img src="images/warehouse-no-paperclip.png" alt="Varasto">
+                <img class="room-layer" id="paperclip-layer" src="images/paperclip.png" alt="" hidden>
+                <img class="room-layer" id="paper-layer" src="images/paper-overlay-matched.png" alt="">
+                <div id="drawer-interior" hidden></div>
+                <img class="room-layer" id="drawer-layer" src="images/drawer-top-layer.png" alt="" hidden>
+                <div id="safe-interior" hidden></div>
+                <img class="room-layer" id="safe-layer" src="images/safe-door-layer.png" alt="" hidden>
+
+                <button class="click-area scene-button" id="wheel-01" data-position="wheel_01" aria-label="Ota ensimmäinen nappi" hidden>
+                    <img src="images/button_slots.png" alt="">
+                </button>
+                <button class="click-area scene-button" id="wheel-02" data-position="wheel_02" aria-label="Ota toinen nappi" hidden>
+                    <img src="images/button_slots.png" alt="">
+                </button>
+                <button class="click-area safe" id="safe" aria-label="Avaa kassakaapin näppäimistö"
+                    title="Avaa kassakaapin näppäimistö" aria-controls="safe-keypad" aria-expanded="false" hidden></button>
+                <button class="click-area scene-button" id="steering-wheel" data-position="steering_wheel" aria-label="Ota iso nappi kassakaapista" hidden>
+                    <img src="images/button_slots.png" alt="">
+                </button>
+                <button class="click-area drawer" id="drawer" aria-label="Avaa ylin laatikko" hidden></button>
+                <button class="click-area paper" id="paper" aria-label="Siirrä papereita" hidden></button>
+                <button class="click-area paperclip" id="paperclip" aria-label="Ota paperiliitin" hidden></button>
+            </div>
+        </div>
+        <div class="story">
+            <h2>Tarina</h2>
+            <p class="story-text" id="storage-story" aria-live="polite"></p>
+            <form id="safe-keypad" hidden>
+                <label for="safe-code">Kassakaapin koodi</label>
+                <input id="safe-code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required>
+                <button type="submit">Avaa kassakaappi</button>
+            </form>
+            <p id="storage-error" role="alert" hidden></p>
+            <button id="retry-load" hidden>Yritä uudelleen</button>
+            <button id="next-button" disabled>Palaa työpajaan</button>
+        </div>
+        <div class="inventory">
+            <h2>Reppu</h2>
+            <div class="items">
+                <div class="slot" id="slot1"></div>
+                <div class="slot" id="slot2"></div>
+                <div class="slot" id="slot3"></div>
+                <div class="slot" id="slot4"></div>
+                <div class="slot" id="slot5"></div>
+                <div class="slot" id="slot6"></div>
+            </div>
+        </div>
+        <div class="hints">
+            <h2>Vinkit</h2>
+            <div class="hint">
+                <input type="checkbox" id="buttons-check" aria-labelledby="buttons-count" disabled>
+                <span id="buttons-count">5 nappia (0/5)</span>
+            </div>
+            <div class="hint">
+                <input type="checkbox" id="paperclip-check" aria-labelledby="paperclip-count" disabled>
+                <span id="paperclip-count">1 paperiliitin (0/1)</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

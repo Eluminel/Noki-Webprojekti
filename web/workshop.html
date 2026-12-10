@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noki ja Nappi</title>
+    <script src="api.js" defer></script>
+    <script src="workshop.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="workshop-page">
+    <header>
+        <div class="logo">
+            <span>Noki ja Nappi</span>
+            <div class="mouse-icon"></div>
+        </div>
+        <button class="home-button" aria-label="Etusivu"><span class="home-icon"></span></button>
+    </header>
+
+    <main>
+        <div class="room" id="workshop-room">
+            <img id="workshop-picture" src="images/num2.png" alt="Vanhan hiiren työpaja">
+            <div id="car-scene" hidden>
+                <img id="car-picture" src="images/workshop-assembly.webp" alt="Auton puinen runko">
+                <div id="installed-parts"></div>
+            </div>
+        </div>
+
+        <div class="story">
+            <h2>Tarina</h2>
+            <div class="story-text">
+                <p id="story-text" aria-live="polite">Vanha hiiri: Hei, pikkuinen! Sinäkö olet uusi oppipoikani? Hienoa!
+
+Katso, millaisen hienon rasian löysin eilen lastenhuoneesta! Siitä voisimme tehdä automme rungon. Autosta olisi paljon hyötyä meidän hiirten arjessa!</p>
+            </div>
+            <p id="workshop-error" role="alert" hidden></p>
+            <button id="next-button" disabled>Seuraava</button>
+        </div>
+
+        <div class="inventory">
+            <h2>Reppu</h2>
+            <div class="items" id="workshop-inventory"></div>
+        </div>
+
+        <div class="hints">
+            <h2>Vinkit</h2>
+            <div class="hint">
+                <input type="checkbox" id="buttons-check" aria-labelledby="buttons-count" disabled>
+                <span id="buttons-count">5 nappia (0/5)</span>
+            </div>
+            <div class="hint">
+                <input type="checkbox" id="paperclip-check" aria-labelledby="paperclip-count" disabled>
+                <span id="paperclip-count">1 paperiliitin (0/1)</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

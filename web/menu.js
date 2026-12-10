@@ -54,25 +54,7 @@ loadButton.addEventListener("click", async function () {
 
         await loadGame(code);
 
-        // avataan sivu pelin tallennetun vaiheen mukaan
-        // https://developer.mozilla.org/en-US/docs/Web/API/Location/href
- if (story_step === "finished") {
-
-            window.location.href = "end.html";
-
-        } else if (story_step === "assemble_wheels" ||
-                   story_step === "car_complete") {
-
-            window.location.href = "assembly.html";
-
-        } else if (current_location === "warehouse") {
-
-            window.location.href = "storage.html";
-
-        } else if (current_location === "workshop") {
-
-            window.location.href = "test_index.html";
-        }
+        openSavedLocation();
     } catch (error) {
 
 

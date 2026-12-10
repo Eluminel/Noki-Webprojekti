@@ -1,4 +1,10 @@
-@import url('https://fonts.free/static/fontfiles/hi-melody/hi-melody.css'); /*käytetään ulkoista fonttia, source https://fonts.free/fonts/hi-melody/ */
+@font-face {
+    font-family: "Mali";
+    src: url("fonts/mali-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
 
 * {
     box-sizing: border-box;
@@ -9,12 +15,16 @@ body {
     padding: 24px; /*asetetaan sisämarginaaliksi 24 px suunnitelmamme mukaisesti*/
     background-color: #F3E9D7;
     color: #3B2A22;
-    font-family: 'Hi Melody', cursive; /*fonttisivusto suosittelee handwriting-arvoa, mutta käytän CSS:n standardia cursive-arvoa*/
+    font-family: "Mali", cursive;
 
     height: 100vh; /*asetetaan sivun korkeudeksi 100 % selainikkunan korkeudesta, jotta pelisivu täyttää koko käytettävissä olevan tilan eikä sivua tarvitse vierittää. Koska kyseessä on interaktiivinen peli, haluamme, että sivun elementit mukautuvat selainikkunan kokoon. Näin sivun kokoa ja elementtien sijoittelua voidaan hallita CSS:n avulla ilman ylimääräistä JavaScript-koodia.*/
 
     display: flex;
     flex-direction: column; /*asetetaan header ja main allekkain*/
+}
+
+button, input, select, textarea {
+    font-family: inherit;
 }
 
 h2 {
@@ -211,119 +221,96 @@ main {
 }
 
 
-/* työskentelemme tallennussivun painikkeiden maskien parissa */
-
-/* Reunaviivan väri ja varjo muuttuvat pehmeästi 0,2 sekunnissa.
-   Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition */
-.click-area {
-    position: absolute;
-    background: transparent;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
- /*Etsitään kassakaapin paikka ja koko kokeilemalla ja rukoillaan,että alue osuu kohdalleen kaikilla näytöillä ja kaikissa selaimissa. */
-.safe {
-    left: 57.5%;
-    top: 31.5%;
-    width: 9.5%;
-    height: 16.5%;
+/* Varaston kuva, esineet ja niiden klikkausalueet skaalautuvat yhdessä. */
+#warehouse-room {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    background: #d6bfa6;
 }
 
-.room-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+#warehouse-scene {
+    position: relative;
+    width: min(100%, 177.58cqh);
+    aspect-ratio: 1671 / 941;
+    overflow: hidden;
 }
 
+.room img[hidden], .room button[hidden] { display: none; }
 
 .click-area {
     position: absolute;
-    z-index: 2;
+    z-index: 1;
+    padding: 0;
+    border: 0;
     background: transparent;
-    border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: 12%;
     cursor: pointer;
-    /*reunaviivan väri ja varjo muuttuvat 0,2 sekunnissa*/
-    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-
-
-
-
-/*laatikon ja kassakaapin reunat näkyvät, kun hiiri on niiden päällä*/
-.drawer:hover,
-.safe:hover {
-    border-color: #f6ead4b0;
-    box-shadow: 0 0 14px #f6ead448;
+.click-area:hover, .click-area:focus-visible {
+    outline: 2px solid #fff2c8;
+    box-shadow: 0 0 10px #382612;
 }
 
-#paper-layer,
-#buttons-layer {
-    /*kirkkaus muuttuu pehmeästi*/
-    transition: filter 0.2s;
-}
+#warehouse-scene .scene-button img { object-fit: contain; }
+#wheel-01 { left: 41.6%; top: 38%; width: 4.7%; height: 7.5%; }
+#wheel-02 { left: 46.5%; top: 38.2%; width: 4.6%; height: 7.4%; filter: saturate(.35); }
+#safe { left: 57.4%; top: 33.6%; width: 9.6%; height: 14.3%; }
+#steering-wheel { left: 59.9%; top: 36.2%; width: 5%; height: 9%; }
+#drawer { left: 37%; top: 49%; width: 15%; height: 6.3%; }
+#paper { left: 0%; top: 65%; width: 20.5%; height: 14%; }
+#paperclip { left: 9%; top: 66%; width: 8%; height: 8.5%; }
 
-/*paperi muuttuu vähän vaaleammaksi*/
-.room:has(#paper:hover) #paper-layer {
-    filter: brightness(1.15);
-}
-
-/*napit muuttuvat vähän vaaleammiksi*/
-.room:has(#buttons:hover) #buttons-layer {
-    filter: brightness(1.15);
-}
-/*ylimmän laatikon klikkausalue*/
-.drawer {
-    left: 37%;
-    top: 49%;
-    width: 15%;
-    height: 6.3%;
-}
-
-/*paperin klikkausalue*/
-.paper {
-    left: 0%;
-    top: 65%;
-    width: 20.5%;
-    height: 14%;
-}
-
-/*nappien klikkausalue*/
-.buttons {
-    left: 41.5%;
-    top: 37.5%;
-    width: 9%;
-    height: 9%;
-}
-
-
-/*mdn:n mukaan display: block voi näyttää elementin, vaikka sillä on hidden-attribuutti.
-siksi piilotetaan kerätyt kuvat ja niiden klikkausalueet erikseen.
-source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden*/
-.room img[hidden],
-.room button[hidden] {
-    display: none;
-}
-
-
-
-
-/*paperiliittimen klikkausalue*/
-.click-area.paperclip {
+/* Taustakuvassa ovet ovat kiinni. Peitetään suljettu ovi ja käännetään ovikerros sivuun. */
+#safe-interior, #drawer-interior {
     position: absolute;
-    left: 9%;
-    top: 66%;
-    width: 8%;
-    height: 8.5%;
-    z-index: 3;
+    background: linear-gradient(145deg, #201d1b, #554a3c 75%, #85715a);
+    box-shadow: inset 1px 2px 6px #211a15;
 }
 
+#safe-interior {
+    left: 57.35%; top: 33.65%; width: 9.7%; height: 14.25%;
+    border: 2px solid #796959;
+    border-radius: 5%;
+}
 
+#safe-layer {
+    transform-origin: 57.5% 40%;
+    transform: scaleX(-.55);
+    filter: brightness(.8);
+}
 
+#drawer-interior { left: 37%; top: 49%; width: 15.1%; height: 6.3%; }
+#drawer-layer { transform: translateY(3%); }
+#paper-layer.shifted { transform: translate(-13%, 4%); }
 
+#safe-keypad:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(4em, 6em) 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+#safe-keypad label { grid-column: 1 / -1; }
+#safe-keypad input, #safe-keypad button, #retry-load {
+    padding: 6px 8px;
+    font: inherit;
+    border: 1px solid #765e47;
+    border-radius: 6px;
+}
+#safe-keypad button, #retry-load { cursor: pointer; background: #ead9c2; }
+#safe-code { width: 100%; }
+.storage-page .story { overflow-y: auto; }
+.storage-page .story-text { white-space: normal; }
+
+@media (max-width: 760px) {
+    .storage-page { height: auto; padding: 12px; }
+    .storage-page main { display: flex; flex-direction: column; gap: 12px; }
+    #warehouse-room { aspect-ratio: 1671 / 941; }
+    .storage-page .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .storage-page .slot { max-width: 100%; height: auto; aspect-ratio: 1; }
+}
 
 
 .slot img {
@@ -492,4 +479,117 @@ source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attri
 /* lopetuspainike siirretään valikon alareunaan */
 #exit-button {
     margin-top: auto;
+}
+/* Työpaja käyttää samaa kuvasuhdetta sekä kuvalle että siihen asennetuille osille. */
+#workshop-room {
+    display: grid;
+    place-items: center;
+    container-type: size;
+    background: #e5c7a2;
+}
+
+#car-scene {
+    position: relative;
+    width: min(100%, 215.97cqh);
+}
+
+#car-scene.finished-car {
+    width: min(100%, 164.10cqh);
+}
+
+#car-picture {
+    width: 100%;
+    height: auto;
+}
+
+.car-part {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 10%;
+    aspect-ratio: 1;
+    background: url("images/button_slots.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.car-part[data-position="axle"] {
+    left: 48%;
+    top: 81%;
+    width: 40%;
+    height: 2.2%;
+    border: 1px solid #49372b;
+    border-radius: 30%;
+    background: linear-gradient(#644a36, #e1d8b8, #705543);
+    transform: translate(-50%, -50%) rotate(2deg);
+}
+
+.car-part[data-position="wheel_01"] { left: 36.7%; top: 82%; z-index: 1; }
+.car-part[data-position="wheel_02"] { left: 56%; top: 86.8%; z-index: 1; }
+.car-part[data-position="wheel_03"] { left: 28.5%; top: 77%; width: 7%; z-index: 1; }
+.car-part[data-position="wheel_04"] { left: 67%; top: 77%; width: 8%; z-index: 1; }
+.car-part[data-position="steering_wheel"] { left: 59.1%; top: 47%; width: 9.5%; }
+
+#workshop-inventory {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+}
+
+#workshop-inventory .slot {
+    width: 100%;
+    max-width: 100px;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+#workshop-inventory button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+    color: inherit;
+    border: 1px solid #684b35;
+    border-radius: inherit;
+    background: #e6caab;
+    cursor: pointer;
+    font: inherit;
+}
+
+#workshop-inventory button:disabled {
+    border-color: transparent;
+    background: transparent;
+    cursor: default;
+}
+
+#workshop-inventory button:hover:enabled,
+#workshop-inventory button:focus-visible {
+    background: #f3e9d7;
+}
+
+#workshop-inventory img {
+    width: 68%;
+    height: 65%;
+}
+
+.workshop-page .story {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.workshop-page .story-text {
+    white-space: normal;
+}
+
+#story-text {
+    white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+    .workshop-page { height: auto; padding: 12px; }
+    .workshop-page main { display: flex; flex-direction: column; gap: 12px; }
+    #workshop-room { aspect-ratio: 16 / 9; }
+    #workshop-inventory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

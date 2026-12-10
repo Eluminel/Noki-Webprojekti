@@ -13,31 +13,12 @@ const loadingBar = document.querySelector("#loading-bar");
 saveCode.textContent = "Tallennuksen tunnus: " + (tunnus || "—");
 
 
-// avataan pelin vaihetta vastaava sivu
-function continueGame() {
-
-    if (story_step === "finished") {
-        window.location.href = "end.html";
-
-    } else if (story_step === "assemble_wheels" ||
-               story_step === "car_complete") {
-        window.location.href = "assembly.html";
-
-    } else if (current_location === "warehouse") {
-        window.location.href = "storage.html";
-
-    } else if (current_location === "workshop") {
-        window.location.href = "test_index.html";
-    }
-}
-
-
 // palataan takaisin peliin
 continueButton.addEventListener("click", async function () {
 
     try {
         await loadGame(tunnus);
-     continueGame();
+        openSavedLocation();
 
     } catch (error) {
         console.error(error);
@@ -71,59 +52,50 @@ loadingBar.hidden = false;
 
 
 //tallennetaan peli ja näytetään tunnus
-saveButton.addEventListener(" click", async function () {
+saveButton.addEventListener("click", async function () {
 
-    loadingBar.hidden =  false;
+    loadingBar.hidden = false;
 
     try {
-        await loadGame(tunnus);
-        await saveGame();
-
-        saveCode.textContent = "Tallennuksen tunnus: " + tunnus;
-
-        alert("Peli tallennettu! Tunnus: " + tunnus);
+        const saved = await confirmSave();
+        saveCode.textContent = "Tallennuksen tunnus: " + saved.code;
+        alert("Peli tallennettu! Tunnus: " + saved.code);
 
     } catch (error) {
-        console.error( error);
+        console.error(error);
         alert("Tallentaminen epäonnistui.");
 
     } finally {
-        loadingBar.hidden =   true;
+        loadingBar.hidden = true;
     }
 });
 
 
 
 // tunnuksen kysyminen ja pelin lataaminen
-loadButton.addEventListener(" click", async  function () {
+loadButton.addEventListener("click", async function () {
 
-    const code = prompt("Anna pelin tunnus :");
+    const code = prompt("Anna pelin tunnus:");
 
     if (code === null) {
-   
-   
         return;
     }
 
-    if (!/^[0-9 ]{5}$/.test(code)) {
-        alert("Virheellinen tunnus.");
+    if (!/^[0-9]{5}$/.test(code)) {
+        alert("Pelin tunnuksessa pitää olla viisi numeroa.");
         return;
     }
 
-    loadingBar.hidden  = false;
+    loadingBar.hidden = false;
 
     try {
         await loadGame(code);
-        continueGame();
-    } 
-
-
-    catch (error) {
+        openSavedLocation();
+    } catch (error) {
         console.error(error);
         alert("Pelin lataaminen epäonnistui.");
 
-    } 
-    finally {
+    } finally {
         loadingBar.hidden = true;
     }
 });
