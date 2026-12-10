@@ -332,3 +332,82 @@ source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attri
     object-fit: contain;
     display: block;
 }
+
+
+
+
+
+
+
+
+/* aloitussivu */
+
+.menu-page {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.menu-main {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+
+.background-image {
+    width: 100%;
+    height: 100%;
+}
+
+.background-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+}
+
+/* painikkeet keskitetään vaakasuunnassa */
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/transform */
+.menu-buttons {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 340px;
+    max-width: 80%;
+}
+
+.menu-buttons button {
+    background-color: #B08968;
+    color: #3B2A22;
+    border: 1px solid #3B2A22;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 40px;
+    height: 80px;
+    cursor: pointer;
+}
+
+.menu-buttons button:hover {
+    background-color: #D6BFA6;
+}
+
+/* latauspalkki */
+/* https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress */
+#loading-bar {
+    width: 100%;
+    height: 12px;
+    accent-color: #7A553A;
+}
