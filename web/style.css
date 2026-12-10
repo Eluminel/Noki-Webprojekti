@@ -490,43 +490,40 @@ main {
 
 #car-scene {
     position: relative;
-    width: min(100%, 215.97cqh);
-}
-
-#car-scene.finished-car {
-    width: min(100%, 164.10cqh);
 }
 
 #car-picture {
-    width: 100%;
+    width: auto;
     height: auto;
+    max-width: 100cqw;
+    max-height: 100cqh;
 }
 
 .car-part {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: 10%;
+    width: 8.2%;
     aspect-ratio: 1;
     background: url("images/button_slots.png") center / contain no-repeat;
     pointer-events: none;
 }
 
 .car-part[data-position="axle"] {
-    left: 48%;
-    top: 81%;
-    width: 40%;
+    left: 59%;
+    top: 70.2%;
+    width: 20%;
     height: 2.2%;
     border: 1px solid #49372b;
     border-radius: 30%;
     background: linear-gradient(#644a36, #e1d8b8, #705543);
-    transform: translate(-50%, -50%) rotate(2deg);
+    transform: translate(-50%, -50%) rotate(3deg);
 }
 
-.car-part[data-position="wheel_01"] { left: 36.7%; top: 82%; z-index: 1; }
-.car-part[data-position="wheel_02"] { left: 56%; top: 86.8%; z-index: 1; }
-.car-part[data-position="wheel_03"] { left: 28.5%; top: 77%; width: 7%; z-index: 1; }
-.car-part[data-position="wheel_04"] { left: 67%; top: 77%; width: 8%; z-index: 1; }
-.car-part[data-position="steering_wheel"] { left: 59.1%; top: 47%; width: 9.5%; }
+.car-part[data-position="wheel_01"] { left: 49.3%; top: 69.1%; z-index: 1; }
+.car-part[data-position="wheel_02"] { left: 68.7%; top: 71.3%; z-index: 1; }
+.car-part[data-position="wheel_03"] { left: 55.2%; top: 51.2%; }
+.car-part[data-position="wheel_04"] { left: 71.8%; top: 51.8%; }
+.car-part[data-position="steering_wheel"] { left: 63.4%; top: 38.6%; width: 8.7%; }
 
 #workshop-inventory {
     display: grid;

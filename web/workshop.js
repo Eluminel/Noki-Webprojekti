@@ -86,8 +86,7 @@ function renderCar() {
     installedParts.replaceChildren();
     if (carScene.hidden) return;
 
-    carScene.classList.toggle("finished-car", finishedCar);
-    carPicture.src = finishedCar ? "images/workshop-finished.webp" : "images/workshop-assembly.webp";
+    carPicture.src = finishedCar ? "images/workshop-finished.png" : "images/workshop-assembly.png";
     carPicture.alt = finishedCar ? "Valmis nappiauto ja iloinen hiiri" : "Nappiauton puinen runko";
     if (finishedCar) return;
 
