@@ -89,3 +89,12 @@ nextButton.addEventListener("click", async function () {
         nextButton.disabled = false;
     }
 });
+
+
+
+//avataan pelin valikko
+const homeButton = document.querySelector(".home-button");
+
+homeButton.addEventListener("click", function () {
+    window.location.href = "home.html";
+});

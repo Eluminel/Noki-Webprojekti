@@ -411,3 +411,85 @@ source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attri
     height: 12px;
     accent-color: #7A553A;
 }
+
+
+
+
+
+
+/* pelin valikko */
+
+.home-page {
+    margin: 0;
+    padding: 24px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.home-page header {
+    position: relative;
+    z-index: 1;
+    background-color: #F3E9D7;
+}
+
+.home-main {
+    display: block;
+}
+
+/* taustakuva asetetaan koko sivun taustalle */
+.home-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.home-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* valikko sijoitetaan sivun oikealle puolelle */
+.home-menu {
+    position: absolute;
+    top: 15%;
+    right: 6%;
+    bottom: 6%;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.home-menu h1 {
+    text-align: center;
+    font-size: 48px;
+    font-weight: normal;
+    margin: 0;
+}
+
+#save-code {
+    font-size: 20px;
+    margin-bottom: -15px;
+}
+
+.home-menu button {
+    background-color: #B08968;
+    color: #3B2A22;
+    border: 1px solid #3B2A22;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 32px;
+    text-align: left;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.home-menu button:hover {
+    background-color: #D6BFA6;
+}
+
+/* lopetuspainike siirretään valikon alareunaan */
+#exit-button {
+    margin-top: auto;
+}

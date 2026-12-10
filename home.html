@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noki ja Nappi</title>
+    <script src="api.js" defer></script>
+    <script src="home.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <header>
+        <div class="logo">
+        <span>Noki ja Nappi</span>
+        <div class="mouse-icon"></div>
+        </div>
+
+        <button class="home-button" id="continue-button" aria-label="Jatka peliä">
+              <span class="home-icon"></span>
+        </button>
+    </header>
+
+    <main class="home-main">
+
+  
+           <div class="home-background">
+    <img src="images/koti.png" alt="">
+            </div>
+        </div>
+
+        <div class="home-menu">
+
+            <h1>Valikko</h1>
+
+            <span id="save-code">Tallennuksen tunnus: —</span>
+
+            <button id="start-button">Uusi peli</button>
+
+            <button id="save-button">Tallenna peli</button>
+
+            <button id="load-button">Lataa peli</button>
+
+            <progress id="loading-bar" hidden></progress>
+
+            <button id="exit-button">Lopeta peli</button>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
